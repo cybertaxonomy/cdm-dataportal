@@ -2470,7 +2470,7 @@ function cdm_dataportal_registration_view($registration_identifier) {
 
   $render_array = array();
   $registration_dto = cdm_ws_get(CDM_WS_REGISTRATION_DTO, null, 'identifier=' . $registration_identifier);
-  if($registration_dto){
+  if(isset($registration_dto->class) && $registration_dto->class == "RegistrationWrapperDTO"){
 
     drupal_set_title(t('Registration Id:') . ' ' . $registration_identifier, PASS_THROUGH);
     $render_array = compose_registration_dto_full($registration_dto, true);
