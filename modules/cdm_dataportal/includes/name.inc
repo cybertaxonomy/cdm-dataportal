@@ -2490,7 +2490,7 @@ function compose_new_name_relationships_inline($name_relations, $current_taxon_u
     $name_rel_type_filter = array('direct' => array(), 'inverse' => array());
     foreach ($selected_name_rel_uuids as $uuid){
         $name_rel_type_filter['direct'][$uuid] = $uuid;
-        if($uuid != UUID_NAMERELATIONSHIPTYPE_MISSPELLING){
+        if($uuid != UUID_NAMERELATIONSHIPTYPE_MISSPELLING && ($uuid != UUID_NAMERELATIONSHIPTYPE_LATER_ISONYM || variable_get(CDM_SHOW_INVERSE_ISONYM, false))){
             $name_rel_type_filter['inverse'][$uuid] = $uuid;
         }
     }
@@ -2777,9 +2777,11 @@ function compose_new_name_relationships($name_relations, $name_rel_type_filter, 
         // compose
         $show_name_cache_only = FALSE;
         $is_first = TRUE;
+        $count = count($name_relations);
         foreach ($name_relations as $name_rel) {
 
-            $is_inverse_relation = $name_rel->inverse;
+            //$is_inverse_relation = $name_rel->inverse;
+
             $rel_footnote_key_markup = render_footnote_key(handle_name_relationship_as_footnote($name_rel),'');
             $relationship_markup = name_relationship_new_markup( $name_rel, $current_taxon_uuid, $name_rel->relType, $show_name_cache_only);
             $label = $name_rel->relType;
@@ -2788,7 +2790,12 @@ function compose_new_name_relationships($name_relations, $name_rel_type_filter, 
             $symbol_markup = '<span class="symbol" title="' . $label . '">' . $symbol . '</span>' . $rel_footnote_key_markup . ' ';
             $separator = '';
             if (!$is_first){
-                $separator = ', ';
+                if ($count == 1){
+                  $separator = ' and ';
+                }else{
+                  $separator = ', ';
+                }
+
             }
             $relationship_markup = $separator . $symbol_markup . $relationship_markup;
             if ($relationship_markup) {
@@ -2798,6 +2805,7 @@ function compose_new_name_relationships($name_relations, $name_rel_type_filter, 
                     trim($item_suffix));
             }
             $is_first = FALSE;
+            $count--;
         }
 
         // name relationships to be displayed as non nec

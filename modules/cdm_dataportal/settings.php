@@ -314,6 +314,7 @@ define('CDM_STANDARD_IMAGE_VIEWER_DEFAULT', serialize(array(
 define('CDM_TAXON_RELATIONSHIP_TYPES', 'cdm_taxon_relationship_types');
 
 define('CDM_NAME_RELATIONSHIP_INLINE_TYPES', 'cdm_name_relationship_types');
+define('CDM_SHOW_INVERSE_ISONYM', 'show_inverse_isonym');
 define('CDM_NAME_RELATIONSHIP_INLINE_TYPES_DEFAULT', serialize(
     array(
       UUID_NAMERELATIONSHIPTYPE_LATER_HOMONYM => UUID_NAMERELATIONSHIPTYPE_LATER_HOMONYM,
@@ -2686,6 +2687,8 @@ cf	cultivated: reported in error
         . UUID_NAMERELATIONSHIPTYPE_AVOIDS_HOMONYM_OF . '|'
         . UUID_NAMERELATIONSHIPTYPE_ORTHOGRAPHIC_VARIANT . '/' )
   );
+
+
   $form['taxon_synonymy']['name_relations'][CDM_NAME_RELATIONSHIP_INLINE_TYPES] = array(
     '#type' => 'checkboxes',
     '#title' => t('Name relationship types') . ':',
@@ -2694,6 +2697,13 @@ cf	cultivated: reported in error
     '#options' => $name_relationship_type_options,
     '#default_value' => variable_get(CDM_NAME_RELATIONSHIP_INLINE_TYPES, unserialize(CDM_NAME_RELATIONSHIP_INLINE_TYPES_DEFAULT)),
   );
+
+  $form['taxon_synonymy']['name_relations'][CDM_SHOW_INVERSE_ISONYM] = [
+    '#type' => 'checkbox',
+    '#title' => 'Show inverse isonym relations',
+    '#default_value' => variable_get(CDM_SHOW_INVERSE_ISONYM, FALSE),
+    '#description' => t('This setting defines whether earlier isonyms are shown in the synonymy. The default is false'),
+  ];
 
   // ====== SPECIMENS ====== //
   $form['taxon_specimens'] = array(
