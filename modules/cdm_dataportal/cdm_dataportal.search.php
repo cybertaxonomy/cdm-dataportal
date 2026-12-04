@@ -650,7 +650,9 @@ function cdm_dataportal_search_taxon_by_description_form() {
   }
 
   $profile_feature_tree = get_profile_feature_tree();
+
   $feature_options = _featureTree_nodes_as_feature_options($profile_feature_tree->root);
+
   if (isset($_SESSION['cdm']['search']['features'])) {
     $form['search']['features'] = array(
       '#type' => 'checkboxes',
@@ -742,7 +744,9 @@ function cdm_dataportal_search_request($search_endpoint)
 
   // ----------- further processing that must not be store in the session --------- //
 
-  if($search_endpoint == CDM_WS_PORTAL_TAXON_SEARCH){
+  // only the lucene based search endpoints (.../search) need the query string preprocessing,
+  // the hibernate based find endpoints would not match quoted or dot-replaced queries
+  if(str_endsWith($search_endpoint, '/search')){
     // HACK to allow using dot characters
     $form_params['query'] = str_replace('.', '*', $form_params['query']);
     // lucene based taxon search always as phrase search if the query string contains a whitespace --> enclose it in "
