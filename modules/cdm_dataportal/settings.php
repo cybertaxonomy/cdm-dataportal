@@ -145,15 +145,15 @@ const ET_AL_POS = 'et_al_pos';
 //        'v1' => 'v1' ,           // no longer recommended
 //        'v1.1' => 'v1.1',        // no longer recommended
 //        'v1.2_dev' => 'v1.2_dev',// no longer recommended
-        'v1.2' => 'v1.2',
-        'v1.3_dev' => 'v1.3_dev (not recommended)',
-        'v1.4_dev' => 'v1.4_dev (latest features)',
+//        'v1.2' => 'v1.2',// no longer available
+//        'v1.3_dev' => 'v1.3_dev (not recommended)', // no longer available
+//        'v1.4_dev' => 'v1.4_dev (latest features)', // no longer available
         'v2.1' => 'v2.1 (with Redis)'
       )
     )
   );
   define('EDIT_MAPSERVER_URI_DEFAULT', 'http://edit.africamuseum.be');
-  define('EDIT_MAPSERVER_VERSION_DEFAULT', 'v1.2');
+  define('EDIT_MAPSERVER_VERSION_DEFAULT', 'v2.1');
 
     // --- Taxon profile settings --- /
   define('DISTRIBUTION_TEXTDATA_DISPLAY_ON_TOP', 'distribution_textdata_on_top');
