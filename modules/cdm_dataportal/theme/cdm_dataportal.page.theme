@@ -128,7 +128,7 @@ function theme_cdm_search_taxa_results($variables)
           */
         }
         $pager->records = $taxa;
-    } else {
+    } else  if ($pager->records[0]->class != "TaxonFindDto"){
         $taxonSearchResult = $pager->records;
     }
   }
