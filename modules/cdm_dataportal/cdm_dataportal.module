@@ -3021,7 +3021,7 @@ function _cdm_dataportal_acceptedByCurrentView($taxon) {
 
   if (isset($taxon->taxonNodes)) {
     $taxon_nodes = $taxon->taxonNodes;
-  }else if (isset_not_empty($taxon->entity->taxonNodes)) {
+  }else if (isset_not_empty($taxon->entity) && isset_not_empty($taxon->entity->taxonNodes)) {
     $taxon_nodes = $taxon->entity->taxonNodes;
   }else {
       if (isset_not_empty($taxon->entity) && isset_not_empty($taxon->entity->uuid)){
