@@ -142,9 +142,6 @@ const ET_AL_POS = 'et_al_pos';
    */
   define('EDIT_MAPSERVER_VERSION', serialize(
       array(
-//        'v1' => 'v1' ,           // no longer recommended
-//        'v1.1' => 'v1.1',        // no longer recommended
-//        'v1.2_dev' => 'v1.2_dev',// no longer recommended
 //        'v1.2' => 'v1.2',// no longer available
 //        'v1.3_dev' => 'v1.3_dev (not recommended)', // no longer available
 //        'v1.4_dev' => 'v1.4_dev (latest features)', // no longer available
@@ -315,7 +312,9 @@ define('CDM_TAXON_RELATIONSHIP_TYPES', 'cdm_taxon_relationship_types');
 
 define('CDM_NAME_RELATIONSHIP_INLINE_TYPES', 'cdm_name_relationship_types');
 define('CDM_SHOW_INVERSE_ISONYM', 'show_inverse_isonym');
+define('CDM_SHOW_INVERSE_HOMONYM', 'show_inverse_homonym');
 define('CDM_SHOW_COMPLETE_NAME_FOR_ISONYM','show_complete_name_for_isonym_relation');
+define('CDM_SHOW_COMPLETE_NAME_FOR_HOMONYM', 'show_complete_name_for_homonym_relation');
 define('CDM_NAME_RELATIONSHIP_INLINE_TYPES_DEFAULT', serialize(
     array(
       UUID_NAMERELATIONSHIPTYPE_LATER_HOMONYM => UUID_NAMERELATIONSHIPTYPE_LATER_HOMONYM,
@@ -2703,14 +2702,31 @@ cf	cultivated: reported in error
     '#type' => 'checkbox',
     '#title' => 'Show inverse isonym relations',
     '#default_value' => variable_get(CDM_SHOW_INVERSE_ISONYM, FALSE),
-    '#description' => t('This setting defines whether earlier isonyms are shown in the synonymy. The default is false'),
+    '#description' => t('This setting defines whether earlier isonyms are shown in the synonymy. The default is false. It is only valid if isonyms are checked in the list above'),
   ];
 
   $form['taxon_synonymy']['name_relations'][CDM_SHOW_COMPLETE_NAME_FOR_ISONYM] = [
     '#type' => 'checkbox',
-    '#title' => 'Show inverse isonym relations',
-    '#default_value' => variable_get(CDM_SHOW_INVERSE_ISONYM, FALSE),
-    '#description' => t('This setting defines whether earlier isonyms are shown in the synonymy. The default is false'),
+    '#title' => 'Show complete name for isonyms',
+    '#default_value' => variable_get(CDM_SHOW_COMPLETE_NAME_FOR_ISONYM, TRUE),
+    '#description' => t('This setting defines whether isonyms are shown as complete names with link or only abbreviated. 
+                        The default is true. It is only valid if isonyms are checked in the list above'),
+  ];
+
+  $form['taxon_synonymy']['name_relations'][CDM_SHOW_INVERSE_HOMONYM] = [
+    '#type' => 'checkbox',
+    '#title' => 'Show inverse homonym relations',
+    '#default_value' => variable_get(CDM_SHOW_INVERSE_HOMONYM, FALSE),
+    '#description' => t('This setting defines whether earlier homonyms are shown in the synonymy. 
+    The default is false.  It is only valid if homonyms are checked in the list above'),
+  ];
+
+  $form['taxon_synonymy']['name_relations'][CDM_SHOW_COMPLETE_NAME_FOR_HOMONYM] = [
+    '#type' => 'checkbox',
+    '#title' => 'Show complete name for homonyms',
+    '#default_value' => variable_get(CDM_SHOW_COMPLETE_NAME_FOR_HOMONYM, FALSE),
+    '#description' => t('This setting defines whether homonyms are shown as complete names with link or only abbreviated. 
+                        The default is true. It is only valid if homonyms are checked in the list above'),
   ];
 
   // ====== SPECIMENS ====== //

@@ -2490,7 +2490,7 @@ function compose_new_name_relationships_inline($name_relations, $current_taxon_u
     $name_rel_type_filter = array('direct' => array(), 'inverse' => array());
     foreach ($selected_name_rel_uuids as $uuid){
         $name_rel_type_filter['direct'][$uuid] = $uuid;
-        if($uuid != UUID_NAMERELATIONSHIPTYPE_MISSPELLING && ($uuid != UUID_NAMERELATIONSHIPTYPE_LATER_ISONYM || variable_get(CDM_SHOW_INVERSE_ISONYM, false))){
+        if($uuid != UUID_NAMERELATIONSHIPTYPE_MISSPELLING && ($uuid != UUID_NAMERELATIONSHIPTYPE_LATER_ISONYM || variable_get(CDM_SHOW_INVERSE_ISONYM, false)) && ($uuid != UUID_NAMERELATIONSHIPTYPE_LATER_HOMONYM || variable_get(CDM_SHOW_INVERSE_HOMONYM, false))){
             $name_rel_type_filter['inverse'][$uuid] = $uuid;
         }
     }
@@ -2758,7 +2758,8 @@ function compose_new_name_relationships($name_relations, $name_rel_type_filter, 
                 ||($is_inverse_relation && isset($name_rel_type_filter['inverse'][$rel_type_uuid]) && $name_rel_type_filter['inverse'][$rel_type_uuid])) {
 
 
-                if (array_search($rel_type_uuid, $non_nec_name_reltype_uuids) !== false &&
+                if ( !($rel_type_uuid === UUID_NAMERELATIONSHIPTYPE_LATER_HOMONYM && variable_get(CDM_SHOW_COMPLETE_NAME_FOR_HOMONYM, FALSE)) &&
+                  array_search($rel_type_uuid, $non_nec_name_reltype_uuids) !== false &&
                     ((!$is_inverse_relation && $rel_type_uuid != UUID_NAMERELATIONSHIPTYPE_BLOCKING_NAME_FOR)
                         || ($is_inverse_relation && $rel_type_uuid == UUID_NAMERELATIONSHIPTYPE_BLOCKING_NAME_FOR))) {
                     $non_nec_name_rels[] = $name_rel;
