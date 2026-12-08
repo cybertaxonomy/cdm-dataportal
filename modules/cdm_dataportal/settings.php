@@ -2724,8 +2724,8 @@ cf	cultivated: reported in error
   $form['taxon_synonymy']['name_relations'][CDM_SHOW_COMPLETE_NAME_FOR_HOMONYM] = [
     '#type' => 'checkbox',
     '#title' => 'Show complete name for homonyms',
-    '#default_value' => variable_get(CDM_SHOW_COMPLETE_NAME_FOR_HOMONYM, FALSE),
-    '#description' => t('This setting defines whether homonyms are shown as complete names with link or only abbreviated. 
+    '#default_value' => variable_get(CDM_SHOW_COMPLETE_NAME_FOR_HOMONYM, TRUE),
+    '#description' => t('This setting defines whether homonyms are shown with complete  name or abbreviated. 
                         The default is true. It is only valid if homonyms are checked in the list above'),
   ];
 
