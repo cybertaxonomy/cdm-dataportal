@@ -2490,7 +2490,7 @@ function compose_new_name_relationships_inline($name_relations, $current_taxon_u
     $name_rel_type_filter = array('direct' => array(), 'inverse' => array());
     foreach ($selected_name_rel_uuids as $uuid){
         $name_rel_type_filter['direct'][$uuid] = $uuid;
-        if($uuid != UUID_NAMERELATIONSHIPTYPE_MISSPELLING && ($uuid != UUID_NAMERELATIONSHIPTYPE_LATER_ISONYM || variable_get(CDM_SHOW_INVERSE_ISONYM, false)) && ($uuid != UUID_NAMERELATIONSHIPTYPE_LATER_HOMONYM || variable_get(CDM_SHOW_INVERSE_HOMONYM, false))){
+        if($uuid != UUID_NAMERELATIONSHIPTYPE_MISSPELLING && ($uuid != UUID_NAMERELATIONSHIPTYPE_LATER_ISONYM || variable_get(CDM_SHOW_INVERSE_ISONYM, false)) && ($uuid != UUID_NAMERELATIONSHIPTYPE_LATER_HOMONYM || variable_get(CDM_SHOW_INVERSE_HOMONYM, true))){
             $name_rel_type_filter['inverse'][$uuid] = $uuid;
         }
     }
