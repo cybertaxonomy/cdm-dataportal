@@ -719,7 +719,7 @@ function render_taxon_list_entries($taxon_find_dto, $skip_render_template_parts,
 function render_new_taxon_or_name($taxon_name_or_taxon_base_dto, $isNotTitle = true, $name_link = NULL, $reference_link = NULL,
                               $show_taxon_name_annotations = true,  $show_taxon_annotations = true, $showRegistrations = true, $is_type_designation = false, $skip_render_template_parts = [], $is_invalid = false) {
 
-  $is_doubtful = FALSE;
+  $taxon_status = NULL;
   $taxon_base = NULL;
   $nom_status_fkey = NULL; // FootNoteKey
   //if($taxon_name_or_taxon_base_dto->class == 'Taxon' || $taxon_name_or_taxon_base_dto->class == 'Synonym'){
@@ -745,8 +745,8 @@ function render_new_taxon_or_name($taxon_name_or_taxon_base_dto, $isNotTitle = t
     }
   }
 
-  if (isset($taxon_name_or_taxon_base_dto->doubtful)) {
-    $is_doubtful = $taxon_name_or_taxon_base_dto->doubtful;
+  if (isset($taxon_name_or_taxon_base_dto->taxonStatusSymbol)) {
+    $taxon_status = $taxon_name_or_taxon_base_dto->taxonStatusSymbol;
   }
 
   // use the TaxonBase.tagged_title so we have the secRef
@@ -819,11 +819,11 @@ if (isset_not_empty($skip_render_template_parts)) {
     $lastAuthorElementString = FALSE;
 
     $name_encasement = $is_invalid ? '"' : '';
-    $doubtful_marker = $is_doubtful ? '?&#8239;' : ''; // 	&#8239; =  NARROW NO-BREAK SPACE
+    $doubtful_marker = $taxon_status ; // 	&#8239; =  NARROW NO-BREAK SPACE
     $doubtful_marker_markup = '';
 
     if($doubtful_marker){
-        $doubtful_marker_markup = '<span class="doubtful">' . $doubtful_marker . '</span>';
+        $doubtful_marker_markup = '<span class="taxon_status">' . $doubtful_marker . '</span>';
         if($tagged_title[0]->text == '?' ){
             // remove the first tagged text element
             unset($tagged_title[0]);
