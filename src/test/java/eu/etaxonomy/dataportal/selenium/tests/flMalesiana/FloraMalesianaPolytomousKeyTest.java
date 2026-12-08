@@ -11,6 +11,8 @@ package eu.etaxonomy.dataportal.selenium.tests.flMalesiana;
 import java.util.UUID;
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+
 import eu.etaxonomy.dataportal.junit.DataPortalTest;
 
 import eu.etaxonomy.dataportal.DataPortalSite;
@@ -49,8 +51,8 @@ public class FloraMalesianaPolytomousKeyTest extends CdmDataPortalTestBase {
      *
      * @throws Exception
      */
-    @DataPortalTest
-    @Ignore
+    @DataPortalTest 
+    @Disabled
     public void key_to_Malaysian_Sapindaceae_Genera() throws Exception {
 
         UUID keyUuid = UUID.fromString("8427a8f5-17b8-4c2b-9fff-143248d18643");
