@@ -2716,9 +2716,9 @@ cf	cultivated: reported in error
   $form['taxon_synonymy']['name_relations'][CDM_SHOW_INVERSE_HOMONYM] = [
     '#type' => 'checkbox',
     '#title' => 'Show inverse homonym relations',
-    '#default_value' => variable_get(CDM_SHOW_INVERSE_HOMONYM, FALSE),
+    '#default_value' => variable_get(CDM_SHOW_INVERSE_HOMONYM, TRUE),
     '#description' => t('This setting defines whether earlier homonyms are shown in the synonymy. 
-    The default is false.  It is only valid if homonyms are checked in the list above'),
+    The default is true.  It is only valid if homonyms are checked in the list above'),
   ];
 
   $form['taxon_synonymy']['name_relations'][CDM_SHOW_COMPLETE_NAME_FOR_HOMONYM] = [
