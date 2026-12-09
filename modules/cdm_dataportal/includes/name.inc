@@ -824,7 +824,7 @@ if (isset_not_empty($skip_render_template_parts)) {
 
     if($doubtful_marker){
         $doubtful_marker_markup = '<span class="taxon_status">' . $doubtful_marker . '</span>';
-        if($tagged_title[0]->text == '?' ){
+        if($tagged_title[0]->type == 'separator' ){
             // remove the first tagged text element
             unset($tagged_title[0]);
         }
