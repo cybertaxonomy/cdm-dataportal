@@ -2783,6 +2783,13 @@ function compose_new_name_relationships($name_relations, $name_rel_type_filter, 
             //$is_inverse_relation = $name_rel->inverse;
 
             $rel_footnote_key_markup = render_footnote_key(handle_name_relationship_as_footnote($name_rel),'');
+            if ((($rel_type_uuid === UUID_NAMERELATIONSHIPTYPE_LATER_HOMONYM && !variable_get(CDM_SHOW_COMPLETE_NAME_FOR_HOMONYM, TRUE)) || ($rel_type_uuid === UUID_NAMERELATIONSHIPTYPE_LATER_ISONYM && !variable_get(CDM_SHOW_COMPLETE_NAME_FOR_ISONYM, TRUE)))) {
+              $genus_tag= $name_rel->nameLabel[0];
+              if ($genus_tag->type != 'name'){
+                $genus_tag= $name_rel->nameLabel[1];
+              }
+              $genus_tag->text = substr($genus_tag->text, 0,1).'.';
+            }
             $relationship_markup = name_relationship_new_markup( $name_rel, $current_taxon_uuid, $name_rel->relType, $show_name_cache_only);
             $label = $name_rel->relType;
 
