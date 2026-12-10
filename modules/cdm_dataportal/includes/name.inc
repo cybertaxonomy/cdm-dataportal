@@ -719,7 +719,7 @@ function render_taxon_list_entries($taxon_find_dto, $skip_render_template_parts,
 function render_new_taxon_or_name($taxon_name_or_taxon_base_dto, $isNotTitle = true, $name_link = NULL, $reference_link = NULL,
                               $show_taxon_name_annotations = true,  $show_taxon_annotations = true, $showRegistrations = true, $is_type_designation = false, $skip_render_template_parts = [], $is_invalid = false) {
 
-  $is_doubtful = FALSE;
+  $taxon_status = NULL;
   $taxon_base = NULL;
   $nom_status_fkey = NULL; // FootNoteKey
   //if($taxon_name_or_taxon_base_dto->class == 'Taxon' || $taxon_name_or_taxon_base_dto->class == 'Synonym'){
@@ -745,8 +745,8 @@ function render_new_taxon_or_name($taxon_name_or_taxon_base_dto, $isNotTitle = t
     }
   }
 
-  if (isset($taxon_name_or_taxon_base_dto->doubtful)) {
-    $is_doubtful = $taxon_name_or_taxon_base_dto->doubtful;
+  if (isset($taxon_name_or_taxon_base_dto->taxonStatusSymbol)) {
+    $taxon_status = $taxon_name_or_taxon_base_dto->taxonStatusSymbol;
   }
 
   // use the TaxonBase.tagged_title so we have the secRef
@@ -803,8 +803,8 @@ if (isset_not_empty($skip_render_template_parts)) {
     $nom_status_tagged_text = tagged_text_extract_nomstatus($tagged_name);
     $appended_phrase_tagged_text = array(); // this is filled later
 
-    if ($isNotTitle && isset($tagged_name)){
-        $tagged_title = $tagged_name;
+    if ($isNotTitle && isset($tagged_name) ){
+       $tagged_title = $tagged_name;
     }
     normalize_tagged_text($tagged_title);
 
@@ -819,12 +819,12 @@ if (isset_not_empty($skip_render_template_parts)) {
     $lastAuthorElementString = FALSE;
 
     $name_encasement = $is_invalid ? '"' : '';
-    $doubtful_marker = $is_doubtful ? '?&#8239;' : ''; // 	&#8239; =  NARROW NO-BREAK SPACE
+    $doubtful_marker = $taxon_status ; // 	&#8239; =  NARROW NO-BREAK SPACE
     $doubtful_marker_markup = '';
 
     if($doubtful_marker){
-        $doubtful_marker_markup = '<span class="doubtful">' . $doubtful_marker . '</span>';
-        if($tagged_title[0]->text == '?' ){
+        $doubtful_marker_markup = '<span class="taxon_status">' . $doubtful_marker . '</span>';
+        if($tagged_title[0]->type == 'separator' ){
             // remove the first tagged text element
             unset($tagged_title[0]);
         }
@@ -2490,7 +2490,7 @@ function compose_new_name_relationships_inline($name_relations, $current_taxon_u
     $name_rel_type_filter = array('direct' => array(), 'inverse' => array());
     foreach ($selected_name_rel_uuids as $uuid){
         $name_rel_type_filter['direct'][$uuid] = $uuid;
-        if($uuid != UUID_NAMERELATIONSHIPTYPE_MISSPELLING){
+        if($uuid != UUID_NAMERELATIONSHIPTYPE_MISSPELLING && ($uuid != UUID_NAMERELATIONSHIPTYPE_LATER_ISONYM || variable_get(CDM_SHOW_INVERSE_ISONYM, false)) && ($uuid != UUID_NAMERELATIONSHIPTYPE_LATER_HOMONYM || variable_get(CDM_SHOW_INVERSE_HOMONYM, true))){
             $name_rel_type_filter['inverse'][$uuid] = $uuid;
         }
     }
@@ -2758,7 +2758,7 @@ function compose_new_name_relationships($name_relations, $name_rel_type_filter, 
                 ||($is_inverse_relation && isset($name_rel_type_filter['inverse'][$rel_type_uuid]) && $name_rel_type_filter['inverse'][$rel_type_uuid])) {
 
 
-                if (array_search($rel_type_uuid, $non_nec_name_reltype_uuids) !== false &&
+                if ( array_search($rel_type_uuid, $non_nec_name_reltype_uuids) !== false &&
                     ((!$is_inverse_relation && $rel_type_uuid != UUID_NAMERELATIONSHIPTYPE_BLOCKING_NAME_FOR)
                         || ($is_inverse_relation && $rel_type_uuid == UUID_NAMERELATIONSHIPTYPE_BLOCKING_NAME_FOR))) {
                     $non_nec_name_rels[] = $name_rel;
@@ -2777,10 +2777,19 @@ function compose_new_name_relationships($name_relations, $name_rel_type_filter, 
         // compose
         $show_name_cache_only = FALSE;
         $is_first = TRUE;
+        $count = count($name_relations);
         foreach ($name_relations as $name_rel) {
 
-            $is_inverse_relation = $name_rel->inverse;
+            //$is_inverse_relation = $name_rel->inverse;
+
             $rel_footnote_key_markup = render_footnote_key(handle_name_relationship_as_footnote($name_rel),'');
+            if ((($rel_type_uuid === UUID_NAMERELATIONSHIPTYPE_LATER_HOMONYM && !variable_get(CDM_SHOW_COMPLETE_NAME_FOR_HOMONYM, TRUE)) || ($rel_type_uuid === UUID_NAMERELATIONSHIPTYPE_LATER_ISONYM && !variable_get(CDM_SHOW_COMPLETE_NAME_FOR_ISONYM, TRUE)))) {
+              $genus_tag= $name_rel->nameLabel[0];
+              if ($genus_tag->type != 'name'){
+                $genus_tag= $name_rel->nameLabel[1];
+              }
+              $genus_tag->text = substr($genus_tag->text, 0,1).'.';
+            }
             $relationship_markup = name_relationship_new_markup( $name_rel, $current_taxon_uuid, $name_rel->relType, $show_name_cache_only);
             $label = $name_rel->relType;
 
@@ -2788,7 +2797,12 @@ function compose_new_name_relationships($name_relations, $name_rel_type_filter, 
             $symbol_markup = '<span class="symbol" title="' . $label . '">' . $symbol . '</span>' . $rel_footnote_key_markup . ' ';
             $separator = '';
             if (!$is_first){
-                $separator = ', ';
+                if ($count == 1){
+                  $separator = ' and ';
+                }else{
+                  $separator = ', ';
+                }
+
             }
             $relationship_markup = $separator . $symbol_markup . $relationship_markup;
             if ($relationship_markup) {
@@ -2798,6 +2812,7 @@ function compose_new_name_relationships($name_relations, $name_rel_type_filter, 
                     trim($item_suffix));
             }
             $is_first = FALSE;
+            $count--;
         }
 
         // name relationships to be displayed as non nec
@@ -2810,6 +2825,13 @@ function compose_new_name_relationships($name_relations, $name_rel_type_filter, 
                 $annotations_and_sources = handle_new_annotations_and_sources($name_rel);
                 $is_inverse_relation = $name_rel->inverse;
                 $rel_footnote_key_markup = render_footnote_key(handle_name_relationship_as_footnote($name_rel),'');
+                if ((($rel_type_uuid === UUID_NAMERELATIONSHIPTYPE_LATER_HOMONYM && !variable_get(CDM_SHOW_COMPLETE_NAME_FOR_HOMONYM, TRUE)) || ($rel_type_uuid === UUID_NAMERELATIONSHIPTYPE_LATER_ISONYM && !variable_get(CDM_SHOW_COMPLETE_NAME_FOR_ISONYM, TRUE)))) {
+                   $genus_tag= $name_rel->nameLabel[0];
+                   if ($genus_tag->type != 'name'){
+                     $genus_tag= $name_rel->nameLabel[1];
+                   }
+                  $genus_tag->text = substr($genus_tag->text, 0,1).'.';
+                }
                 $relationship_markup = name_relationship_new_markup($name_rel, $current_taxon_uuid, $name_type, $show_name_cache_only);
                 $label = $name_rel->relType;
 

@@ -105,28 +105,34 @@ function theme_cdm_search_taxa_results($variables)
   $path = $variables['path'];
 
   $freetextSearchResults = array();
+  $taxonSearchResult = array();
 
   // If the pager contains records of SearchResults, extract the taxa and use
   // them as records instead.
-  if (isset($pager->records[0]) && $pager->records[0]->class == "SearchResult") {
-    $freetextSearchResults = $pager->records;
-    $taxa = array();
-    // $highlightedFragments = array();
-    foreach ($pager->records as $searchResult) {
-      if($searchResult->entity != null){
-        $taxa[] = &$searchResult->entity;
-      } else {
-        drupal_set_message("NULL entry in search results: The search index may not be up to date with the data base.", 'error');
-      }
-      /*
-       if(!isset($searchResult->fieldHighlightMap)){
-      $searchResult->fieldHighlightMap = NULL;
-      }
-      $fragmentHighlighting[] = $searchResult->fieldHighlightMap;
-      */
+  if (isset($pager->records[0]) ){
+    if ($pager->records[0]->class == "SearchResult") {
+        $freetextSearchResults = $pager->records;
+        $taxa = array();
+        // $highlightedFragments = array();
+        foreach ($pager->records as $searchResult) {
+          if($searchResult->entity != null){
+            $taxa[] = &$searchResult->entity;
+          } else {
+            drupal_set_message("NULL entry in search results: The search index may not be up to date with the data base.", 'error');
+          }
+          /*
+           if(!isset($searchResult->fieldHighlightMap)){
+          $searchResult->fieldHighlightMap = NULL;
+          }
+          $fragmentHighlighting[] = $searchResult->fieldHighlightMap;
+          */
+        }
+        $pager->records = $taxa;
+    } else  if ($pager->records[0]->class != "TaxonFindDto"){
+        $taxonSearchResult = $pager->records;
     }
-    $pager->records = $taxa;
   }
+
 
 
   // Add thumbnails checkbox and refine search link.
@@ -159,7 +165,9 @@ function theme_cdm_search_taxa_results($variables)
     $out .= '<div id="search_results">';
     if (isset_not_empty($freetextSearchResults)){
         $list_of_taxa = compose_list_of_taxa($pager->records, $freetextSearchResults, $classification === NULL);
-    }else{
+    }else if (isset_not_empty($taxonSearchResult)){
+        $list_of_taxa = compose_list_of_taxa($pager->records, $freetextSearchResults, $classification === NULL);
+    } else {
         $list_of_taxa = compose_list_of_taxon_search_result($pager->records, $freetextSearchResults, $classification === NULL);
     }
     $out .= drupal_render($list_of_taxa);

@@ -25,6 +25,7 @@ const SESSION_KEY_SEARCH_AGENT_FILTER = 'SEARCH_AGENT_FILTER';
  */
 function cdm_dataportal_search_form_path_for_ws($ws_endpoint) {
   static $form_ws_map = array(
+    CDM_WS_PORTAL_TAXON_FIND_ADVANCED => 'portal/taxon/find',
     CDM_WS_PORTAL_TAXON_FIND => "cdm_dataportal/search",
     CDM_WS_PORTAL_TAXON_SEARCH => "cdm_dataportal/search",
     CDM_WS_PORTAL_TAXON_FINDBY_DESCRIPTIONELEMENT_FULLTEXT => "cdm_dataportal/search/taxon_by_description",
@@ -177,7 +178,7 @@ function cdm_dataportal_search_taxon_form($form, &$form_state, $advanced_form = 
         $query_field_default_value = (isset($_SESSION['cdm']['search']['query']) ? $_SESSION['cdm']['search']['query'] : '');
 
         if ($advanced_form || variable_get(SIMPLE_SEARCH_USE_LUCENE_BACKEND, FALSE)) {
-            $search_service_endpoint = CDM_WS_PORTAL_TAXON_SEARCH;
+            $search_service_endpoint = CDM_WS_PORTAL_TAXON_FIND_ADVANCED;
         } else {
             $search_service_endpoint = CDM_WS_PORTAL_TAXON_FIND;
         }
@@ -345,15 +346,17 @@ function cdm_dataportal_search_taxon_form($form, &$form_state, $advanced_form = 
       foreach ($term_tree as $vocab_uuid => $term_dto_tree) {
         $vocabulary = cdm_ws_get(CDM_WS_TERMVOCABULARY, array($vocab_uuid));
         $areas_options = term_tree_as_options($term_dto_tree);
-        $form['search']['areas']['area'][$vocab_cnt++] = array(
-          '#prefix' => '<strong>' . $vocabulary->representation_L10n
-            . (isset($mixed_vocabularies[$vocab_uuid]) ? ' <span title="Contains terms of at least one other area vocabulary.">(' . t('mixed') . ')</span>': '')
-            . '</strong><div class="resizable-container"><div class="resizable-box">',
-          '#type' => 'checkboxes',
-          '#default_value' => $areas_defaults,
-          '#options' => $areas_options,
-          '#suffix' => '</div></div>'
-        );
+        if (isset($vocabulary) && $vocabulary) {
+          $form['search']['areas']['area'][$vocab_cnt++] = [
+            '#prefix' => '<strong>' . $vocabulary->representation_L10n
+              . (isset($mixed_vocabularies[$vocab_uuid]) ? ' <span title="Contains terms of at least one other area vocabulary.">(' . t('mixed') . ')</span>' : '')
+              . '</strong><div class="resizable-container"><div class="resizable-box">',
+            '#type' => 'checkboxes',
+            '#default_value' => $areas_defaults,
+            '#options' => $areas_options,
+            '#suffix' => '</div></div>'
+          ];
+        }
       }
     }
 
@@ -648,7 +651,9 @@ function cdm_dataportal_search_taxon_by_description_form() {
   }
 
   $profile_feature_tree = get_profile_feature_tree();
+
   $feature_options = _featureTree_nodes_as_feature_options($profile_feature_tree->root);
+
   if (isset($_SESSION['cdm']['search']['features'])) {
     $form['search']['features'] = array(
       '#type' => 'checkboxes',
@@ -740,7 +745,9 @@ function cdm_dataportal_search_request($search_endpoint)
 
   // ----------- further processing that must not be store in the session --------- //
 
-  if($search_endpoint == CDM_WS_PORTAL_TAXON_SEARCH){
+  // only the lucene based search endpoints (.../search) need the query string preprocessing,
+  // the hibernate based find endpoints would not match quoted or dot-replaced queries
+  if(str_endsWith($search_endpoint, '/search')){
     // HACK to allow using dot characters
     $form_params['query'] = str_replace('.', '*', $form_params['query']);
     // lucene based taxon search always as phrase search if the query string contains a whitespace --> enclose it in "

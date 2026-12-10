@@ -24,7 +24,7 @@ const CDM_WS_NAME_TYPEDESIGNATIONS = 'name/$0/typeDesignations';
 const CDM_WS_TYPE_DESIGNATION_STATUS_FILTER_TERMS = 'name/typeDesignationStatusFilterTerms';
 
 const CDM_WS_PORTAL_NAME = 'portal/name';
-const CDM_WS_PORTAL_NAME_FINDBYNAME = 'name/findByName/';
+const CDM_WS_PORTAL_NAME_FINDBYNAME = 'name/findByName';
 const CDM_WS_PORTAL_NAME_DESCRIPTIONS = 'portal/name/$0/taxonNameDescriptions';
 const CDM_WS_PORTAL_NAME_TYPEDESIGNATIONS = 'portal/name/$0/typeDesignations';
 const CDM_WS_PORTAL_NAME_TYPEDESIGNATIONS_IN_HOMOTYPICAL_GROUP = 'portal/name/$0/typeDesignationsInHomotypicalGroup';
@@ -74,6 +74,7 @@ const CDM_WS_PORTAL_TAXON_SUBTREE_MEDIA = 'portal/taxon/$0/subtree/media';
 const CDM_WS_PORTAL_TAXON_TAXONNODES = 'portal/taxon/$0/taxonNodes';
 const CDM_WS_PORTAL_TAXON_FIND = 'portal/taxon/findDto';
 const CDM_WS_PORTAL_TAXON_SEARCH = 'portal/taxon/search';
+const CDM_WS_PORTAL_TAXON_FIND_ADVANCED = 'portal/taxon/find';
 const CDM_WS_TAXON_SEARCH = 'taxon/search';
 const CDM_WS_PORTAL_TAXON_FINDBY_DESCRIPTIONELEMENT_FULLTEXT = 'portal/taxon/findByDescriptionElementFullText';
 

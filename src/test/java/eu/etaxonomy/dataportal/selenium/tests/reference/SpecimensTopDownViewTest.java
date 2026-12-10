@@ -8,6 +8,8 @@
 */
 package eu.etaxonomy.dataportal.selenium.tests.reference;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.util.List;
@@ -15,8 +17,7 @@ import java.util.UUID;
 
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
@@ -28,6 +29,7 @@ import eu.etaxonomy.dataportal.elements.DescriptionList;
 import eu.etaxonomy.dataportal.elements.Dynabox;
 import eu.etaxonomy.dataportal.junit.CdmDataPortalTestBase;
 import eu.etaxonomy.dataportal.junit.DataPortalContextSuite.DataPortalContexts;
+import eu.etaxonomy.dataportal.junit.DataPortalTest;
 import eu.etaxonomy.dataportal.pages.TaxonPage;
 import eu.etaxonomy.drush.DrushExecutionFailure;
 
@@ -40,14 +42,14 @@ public class SpecimensTopDownViewTest extends CdmDataPortalTestBase {
 
     private static final UUID glenodinium_apiculatum_t = UUID.fromString("d245083e-3bda-435f-9bb3-bdc2249ff23c");
 
-    @Before
+    @BeforeEach
     public void switchToView() throws IOException, InterruptedException, DrushExecutionFailure {
         LogUtils.setLevel(LogManager.getLogger(), Level.DEBUG);
         setDrupalVar(DrupalVars.CDM_DATAPORTAL_TAXONPAGE_TABS, "1");
         setDrupalVar(DrupalVars.CDM_SPECIMEN_LIST_VIEW_MODE, "derivate_path");
     }
 
-    @Test
+    @DataPortalTest
     public void test1() throws MalformedURLException {
         TaxonPage p = new TaxonPage(driver, getContext(), glenodinium_apiculatum_t, "specimens");
         WebElement specimensTable = p.getDataPortalContent().getElement().findElement(By.cssSelector("#specimens table.specimens"));
@@ -55,7 +57,7 @@ public class SpecimensTopDownViewTest extends CdmDataPortalTestBase {
         assertEquals(5, rows.size());
         assertEquals("Epitype: Germany, Berlin, alt. 165 m, 52°31'1.2\"N, 13°21'E (WGS84), 28 Mar 2016, C.G. Ehrenberg D047; D. Veloper (CEDiT: 2017E68, destroyed)\nOpen in viewer", rows.get(0).getText());
         assertEquals("Isolectotype: Germany, Berlin, alt. 165 m, 52°31'1.2\"N, 13°21'E (WGS84), 28 Mar 2016, C.G. Ehrenberg D047 (M: M-0289351)\nOpen in viewer", rows.get(1).getText());
-        assertEquals("Lectotype: [icon] BHUPM 671", rows.get(2).getText());
+        assertEquals("Lectotype: Germany, Berlin, 2 Apr 1835 ([icon] BHUPM: 671)", rows.get(2).getText());
 
         Dynabox dynabox1 = new Dynabox(rows.get(0).findElement(By.className("dynabox")), driver);
         BaseElement dynaboxContent = dynabox1.click();

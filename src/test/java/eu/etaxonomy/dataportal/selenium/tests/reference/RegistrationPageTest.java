@@ -8,12 +8,16 @@
 */
 package eu.etaxonomy.dataportal.selenium.tests.reference;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.io.UnsupportedEncodingException;
 import java.net.MalformedURLException;
 import java.util.List;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.openqa.selenium.NoSuchElementException;
 
 import eu.etaxonomy.dataportal.DataPortalSite;
@@ -24,6 +28,7 @@ import eu.etaxonomy.dataportal.elements.LinkElement;
 import eu.etaxonomy.dataportal.elements.RegistrationItemFull;
 import eu.etaxonomy.dataportal.junit.CdmDataPortalTestBase;
 import eu.etaxonomy.dataportal.junit.DataPortalContextSuite.DataPortalContexts;
+import eu.etaxonomy.dataportal.junit.DataPortalTest;
 import eu.etaxonomy.dataportal.pages.PortalPage.MessageType;
 import eu.etaxonomy.dataportal.pages.RegistrationPage;
 
@@ -52,12 +57,12 @@ public class RegistrationPageTest extends CdmDataPortalTestBase {
     String titleSuffix = " | Integration test reference";
 
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         driver.get(getContext().getSiteUri().toString());
     }
 
-    @Test
+    @DataPortalTest
     public void test100001() throws MalformedURLException, UnsupportedEncodingException{
 
         RegistrationPage p = new RegistrationPage(driver, getContext(), planothidium_victori_id);
@@ -72,7 +77,7 @@ public class RegistrationPageTest extends CdmDataPortalTestBase {
                 "published in: Novis, P. M., Braidwood, J. & Kilroy, C. 2012: Small diatoms (Bacillariophyta) in cultures from the Styx River, New Zealand, including descriptions of three new species. – Phytotaxa 64: 11-45",
                 regItem.getCitation().getText());
         assertEquals(
-                "Registration on 2019-02-06 13:21:52 +0100",
+                "Registration on 2019-02-06 14:21:52 +0100",
                 regItem.getMetadata().getText());
         List<LinkElement> fkeys = regItem.getFootNoteKeys();
         assertEquals("1", fkeys.get(0).getText());
@@ -81,7 +86,7 @@ public class RegistrationPageTest extends CdmDataPortalTestBase {
         assertEquals("1. Please check reference detail", fns.get(0).getText());
     }
 
-    @Test
+    @DataPortalTest
     public void test100002() throws MalformedURLException, UnsupportedEncodingException{
 
         RegistrationPage p = new RegistrationPage(driver, getContext(), planothidium_victori_epitype_id);
@@ -103,11 +108,11 @@ public class RegistrationPageTest extends CdmDataPortalTestBase {
                 "published in: Jahn, R., Abarca, N., Gemeinholzer, B., Mora, D., Skibbe, O., Kulikovskiy, M., Gusev, E., Kusber, W.-H. & Zimmermann, J. 2017: Planothidium lanceolatum and Planothicium frequentissimum reinvestigated wieht molecular methods and morphology: four new species and the taxonomic importance of the sinus and cavum. – Diatom Research 32: 75-107",
                 regItem.getCitation().getText());
         assertEquals(
-                "Registration on 2019-02-06 13:20:51 +0100",
+                "Registration on 2019-02-06 14:20:51 +0100",
                 regItem.getMetadata().getText());
     }
 
-    @Test
+    @DataPortalTest
     public void test100003() throws MalformedURLException, UnsupportedEncodingException{
 
         RegistrationPage p = new RegistrationPage(driver, getContext(), nodosilinea_id);
@@ -125,8 +130,7 @@ public class RegistrationPageTest extends CdmDataPortalTestBase {
                 statusMessageItems.get(0));
     }
 
-
-    @Test
+    @DataPortalTest
     public void test100004() throws MalformedURLException, UnsupportedEncodingException{
 
         RegistrationPage p = new RegistrationPage(driver, getContext(), nodosilinea_radiophila_id);
@@ -150,11 +154,11 @@ public class RegistrationPageTest extends CdmDataPortalTestBase {
                 "published in: Heidari, F., Zima, J., Riahi, H. & Hauer, T. 2018: New simple trichal cyanobacterial taxa isolated from radioactive thermal springs. – Fottea 18(2): 137–149",
                 regItem.getCitation().getText());
         assertEquals(
-                "Registration on 2024-03-20 15:13:18 +0100",
+                "Registration on 2024-03-20 16:13:18 +0100",
                 regItem.getMetadata().getText());
     }
 
-    @Test
+    @DataPortalTest
     public void test100005() throws MalformedURLException, UnsupportedEncodingException{
 
         RegistrationPage p = new RegistrationPage(driver, getContext(), ramsaria_id);
@@ -172,7 +176,7 @@ public class RegistrationPageTest extends CdmDataPortalTestBase {
                 "published in: Heidari, F., Zima, J., Riahi, H. & Hauer, T. 2018: New simple trichal cyanobacterial taxa isolated from radioactive thermal springs. – Fottea 18(2): 137–149",
                 regItem.getCitation().getText());
         assertEquals(
-                "Registration on 2019-02-06 12:54:35 +0100",
+                "Registration on 2019-02-06 13:54:35 +0100",
                 regItem.getMetadata().getText());
         List<LinkElement> footnoteKeys = regItem.getFootNoteKeys();
         assertEquals(1,  footnoteKeys.size());
@@ -183,7 +187,7 @@ public class RegistrationPageTest extends CdmDataPortalTestBase {
 
     }
 
-    @Test
+    @DataPortalTest
     public void test100006() throws MalformedURLException, UnsupportedEncodingException{
 
         RegistrationPage p = new RegistrationPage(driver, getContext(), ramsaria_avicennae_id);
@@ -201,11 +205,11 @@ public class RegistrationPageTest extends CdmDataPortalTestBase {
                 "published in: Heidari, F., Zima, J., Riahi, H. & Hauer, T. 2018: New simple trichal cyanobacterial taxa isolated from radioactive thermal springs. – Fottea 18(2): 137–149",
                 regItem.getCitation().getText());
         assertEquals(
-                "Registration on 2019-02-06 12:54:29 +0100",
+                "Registration on 2019-02-06 13:54:29 +0100",
                 regItem.getMetadata().getText());
     }
 
-    @Test
+    @DataPortalTest
     public void test100008() throws MalformedURLException, UnsupportedEncodingException{
 
         RegistrationPage p = new RegistrationPage(driver, getContext(),  glenodinium_apiculatum_types_id);
@@ -221,7 +225,7 @@ public class RegistrationPageTest extends CdmDataPortalTestBase {
                 "published in: Kretschmann, J., Žerdoner ?alasan, A. & Kusber, W.-H. 2017: Still curling after all these years: Glenodinium apiculatum Ehrenb. (Peridiniales, Dinophyceae) repeatedly found at its type locality in Berlin (Germany). – Systematics and Biodiversity",
                 regItem.getCitation().getText());
         assertEquals(
-                "Registration on 2019-02-12 08:08:29 +0100",
+                "Registration on 2019-02-12 09:08:29 +0100",
                 regItem.getMetadata().getText());
 
         // type designations in defined order
@@ -232,15 +236,17 @@ public class RegistrationPageTest extends CdmDataPortalTestBase {
 
         // 2. Lectotype
         assertTrue(
-                regItem.getSpecimenTypeDesignations().get(1).getText().startsWith("Lectotype: Germany, Berlin, 2 Apr 1835 (BHUPM: 671) Naturkundemuseum Berlin (MFN) - Ehrenberg Collection"));
+                regItem.getSpecimenTypeDesignations().get(1).getText()
+                .startsWith("Lectotype: Germany, Berlin, 2 Apr 1835 ([icon] BHUPM: 671) Naturkundemuseum Berlin (MFN) - Ehrenberg Collection"),
+                () -> "Text is: " + regItem.getSpecimenTypeDesignations().get(1).getText());
         assertEquals(
                 "BHUPM: 671",
                 regItem.getSpecimenTypeDesignations().get(1).getLinksInElement().get(0).getText());
         assertTrue(
                 regItem.getSpecimenTypeDesignations().get(1).getLinksInElement().get(1).getUrl().endsWith("cdm_dataportal/reference/c5d980ff-8766-4322-9acb-7b0a499de707"));
         List<List<GalleryImage>> galleryImages = ElementUtils.getGalleryImages(regItem.getSpecimenTypeDesignations().get(1).getElement(), p.getWait());
-        assertEquals("Expecting one row of images", 1, galleryImages.size());
-        assertEquals("Expecting 1 image in row", 1, galleryImages.get(0).size());
+        assertEquals(1, galleryImages.size(), "Expecting one row of images");
+        assertEquals(1, galleryImages.get(0).size(), "Expecting 1 image in row");
         assertEquals(
                 "https://upload.wikimedia.org/wikipedia/commons/2/25/PIA01466.jpg",
                 galleryImages.get(0).get(0).getImageLink().getUrl());
