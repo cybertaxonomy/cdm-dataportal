@@ -8,15 +8,16 @@
 */
 package eu.etaxonomy.dataportal.selenium.tests.reference;
 
-import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Assertions;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.UnsupportedEncodingException;
 import java.net.MalformedURLException;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
-import eu.etaxonomy.dataportal.junit.DataPortalTest;
 import org.openqa.selenium.NoSuchElementException;
 
 import eu.etaxonomy.dataportal.DataPortalSite;
@@ -27,6 +28,7 @@ import eu.etaxonomy.dataportal.elements.LinkElement;
 import eu.etaxonomy.dataportal.elements.RegistrationItemFull;
 import eu.etaxonomy.dataportal.junit.CdmDataPortalTestBase;
 import eu.etaxonomy.dataportal.junit.DataPortalContextSuite.DataPortalContexts;
+import eu.etaxonomy.dataportal.junit.DataPortalTest;
 import eu.etaxonomy.dataportal.pages.PortalPage.MessageType;
 import eu.etaxonomy.dataportal.pages.RegistrationPage;
 
@@ -127,7 +129,6 @@ public class RegistrationPageTest extends CdmDataPortalTestBase {
                 "Status message\nA registration with the identifier http://testbank.org/100003 is in preparation",
                 statusMessageItems.get(0));
     }
-
 
     @DataPortalTest
     public void test100004() throws MalformedURLException, UnsupportedEncodingException{

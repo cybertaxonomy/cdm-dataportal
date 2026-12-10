@@ -8,8 +8,7 @@
 */
 package eu.etaxonomy.dataportal.selenium.tests.reference;
 
-import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Assertions;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -19,7 +18,6 @@ import java.util.UUID;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.junit.jupiter.api.BeforeEach;
-import eu.etaxonomy.dataportal.junit.DataPortalTest;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
@@ -31,6 +29,7 @@ import eu.etaxonomy.dataportal.elements.DescriptionList;
 import eu.etaxonomy.dataportal.elements.Dynabox;
 import eu.etaxonomy.dataportal.junit.CdmDataPortalTestBase;
 import eu.etaxonomy.dataportal.junit.DataPortalContextSuite.DataPortalContexts;
+import eu.etaxonomy.dataportal.junit.DataPortalTest;
 import eu.etaxonomy.dataportal.pages.TaxonPage;
 import eu.etaxonomy.drush.DrushExecutionFailure;
 
