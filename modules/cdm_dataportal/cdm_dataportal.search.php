@@ -25,7 +25,7 @@ const SESSION_KEY_SEARCH_AGENT_FILTER = 'SEARCH_AGENT_FILTER';
  */
 function cdm_dataportal_search_form_path_for_ws($ws_endpoint) {
   static $form_ws_map = array(
-    CDM_WS_PORTAL_TAXON_FIND_ADVANCED => 'portal/taxon/find',
+    CDM_WS_PORTAL_TAXON_FIND_ADVANCED => 'cdm_dataportal/search',
     CDM_WS_PORTAL_TAXON_FIND => "cdm_dataportal/search",
     CDM_WS_PORTAL_TAXON_SEARCH => "cdm_dataportal/search",
     CDM_WS_PORTAL_TAXON_FINDBY_DESCRIPTIONELEMENT_FULLTEXT => "cdm_dataportal/search/taxon_by_description",
