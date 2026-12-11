@@ -802,9 +802,15 @@ if (isset_not_empty($skip_render_template_parts)) {
     $nomref_tagged_text = tagged_text_extract_reference($tagged_name);
     $nom_status_tagged_text = tagged_text_extract_nomstatus($tagged_name);
     $appended_phrase_tagged_text = array(); // this is filled later
-
+    $doubtful_marker_markup = '';
     if ($isNotTitle && isset($tagged_name) ){
-       $tagged_title = $tagged_name;
+
+      if($tagged_title[0]->type == 'separator' ) {
+        // get the taxonstatus symbol
+        $doubtful_marker_markup = '<span class="taxon_status">' . $tagged_title[0]->text . '</span>';
+      }
+      $tagged_title = $tagged_name;
+
     }
     normalize_tagged_text($tagged_title);
 
@@ -819,16 +825,7 @@ if (isset_not_empty($skip_render_template_parts)) {
     $lastAuthorElementString = FALSE;
 
     $name_encasement = $is_invalid ? '"' : '';
-    $doubtful_marker = $taxon_status ; // 	&#8239; =  NARROW NO-BREAK SPACE
-    $doubtful_marker_markup = '';
 
-    if($doubtful_marker){
-        $doubtful_marker_markup = '<span class="taxon_status">' . $doubtful_marker . '</span>';
-        if($tagged_title[0]->type == 'separator' ){
-            // remove the first tagged text element
-            unset($tagged_title[0]);
-        }
-    }
 
     // split off all appendedPhrase item  from the end of the array (usually there only should  be one)
     if (isset_not_empty($tagged_title) && is_array($tagged_title)){
