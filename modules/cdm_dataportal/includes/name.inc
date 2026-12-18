@@ -2740,6 +2740,10 @@ function compose_new_name_relationships($name_relations, $name_rel_type_filter, 
         'footnotes' => array()
     );
 
+    // sources of name relationships are rendered as footnotes of the homotypic group, not in the bibliography,
+    // see name_relationship_annotations_and_source_config(). The previous config is restored at the end.
+    $last_annotations_and_source_config = RenderHints::getAnnotationsAndSourceConfig();
+
     if ($name_relations) {
 
         // remove all relations which are not selected in the settings and
@@ -2807,6 +2811,8 @@ function compose_new_name_relationships($name_relations, $name_rel_type_filter, 
             } else {
                 $symbol_markup = '<span class="symbol" title="' . $label . '">' . $symbol . '</span>' . $rel_footnote_key_markup . ' ';
             }
+          RenderHints::setAnnotationsAndSourceConfig(name_relationship_annotations_and_source_config());
+          $annotations_and_sources = handle_new_annotations_and_sources($name_rel);
             $previous_rel_type = $name_rel->relType;
             $separator = '';
             if (!$is_first){
@@ -2817,7 +2823,7 @@ function compose_new_name_relationships($name_relations, $name_rel_type_filter, 
                 }
 
             }
-            $relationship_markup = $separator . $symbol_markup . $relationship_markup;
+            $relationship_markup = $separator . $symbol_markup . $relationship_markup . $annotations_and_sources->footNoteKeysMarkup();
             if ($relationship_markup) {
                 $render_array['list']['items'][] = markup_to_render_array($relationship_markup,
                     null,
@@ -2834,11 +2840,11 @@ function compose_new_name_relationships($name_relations, $name_rel_type_filter, 
             $show_name_cache_only = FALSE;
             $count = count($non_nec_name_rels);
             foreach ($non_nec_name_rels as $name_rel) {
-                RenderHints::setAnnotationsAndSourceConfig(synonymy_annotations_and_source_config());
+                RenderHints::setAnnotationsAndSourceConfig(name_relationship_annotations_and_source_config());
                 $annotations_and_sources = handle_new_annotations_and_sources($name_rel);
                 $is_inverse_relation = $name_rel->inverse;
                 $rel_footnote_key_markup = render_footnote_key(handle_name_relationship_as_footnote($name_rel),'');
-                if ((($rel_type_uuid === UUID_NAMERELATIONSHIPTYPE_LATER_HOMONYM && !variable_get(CDM_SHOW_COMPLETE_NAME_FOR_HOMONYM, TRUE)) || ($rel_type_uuid === UUID_NAMERELATIONSHIPTYPE_LATER_ISONYM && !variable_get(CDM_SHOW_COMPLETE_NAME_FOR_ISONYM, TRUE)))) {
+                if ((($name_rel->relTypeUuid === UUID_NAMERELATIONSHIPTYPE_LATER_HOMONYM && !variable_get(CDM_SHOW_COMPLETE_NAME_FOR_HOMONYM, TRUE)) || ($rel_type_uuid === UUID_NAMERELATIONSHIPTYPE_LATER_ISONYM && !variable_get(CDM_SHOW_COMPLETE_NAME_FOR_ISONYM, TRUE)))) {
                    $genus_tag= $name_rel->nameLabel[0];
                    if ($genus_tag->type != 'name'){
                      $genus_tag= $name_rel->nameLabel[1];
@@ -2867,7 +2873,7 @@ function compose_new_name_relationships($name_relations, $name_rel_type_filter, 
             $show_name_cache_only = TRUE;
             $is_first = TRUE;
             foreach ($orthographic_variants as $name_rel) {
-                RenderHints::setAnnotationsAndSourceConfig(synonymy_annotations_and_source_config());
+                RenderHints::setAnnotationsAndSourceConfig(name_relationship_annotations_and_source_config());
 
                 //$is_inverse_relation = $current_name_uuid == $name_rel->nameUuid;
                 $fnKeys = array();
@@ -2913,6 +2919,7 @@ function compose_new_name_relationships($name_relations, $name_rel_type_filter, 
 
         }
     }
+    RenderHints::setAnnotationsAndSourceConfig($last_annotations_and_source_config);
     return $render_array;
 }
 

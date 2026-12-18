@@ -520,6 +520,27 @@ function synonymy_annotations_and_source_config() {
 }
 
 /**
+ * Provides the configuration for handle_annotations_and_sources() for
+ * name relationships in the synonymy.
+ *
+ * Same as synonymy_annotations_and_source_config() but the sources are never
+ * put into the bibliography, so that they are rendered as footnotes below the
+ * homotypic group the name relationship belongs to.
+ *
+ * @return bool[]
+ */
+function name_relationship_annotations_and_source_config() {
+  static $annotations_and_sources_config = [
+    'sources_as_content' => FALSE,
+    'link_to_name_used_in_source' => TRUE,
+    'link_to_reference' => TRUE,
+    'add_footnote_keys' => TRUE,
+    'bibliography_aware' => FALSE
+  ];
+  return $annotations_and_sources_config;
+}
+
+/**
  * Provides the default configuration for typedesignations which
  * are passed to the handle_annotations_and_sources()
  * function:
@@ -746,7 +767,7 @@ function handle_new_annotations_and_sources($entity, $inline_text_prefix = null,
 
     // some entity types only have single sources: TODO maybe we do not need this anymore and do all sorting on serverside
 
-    if (!isset($entity->sources) && !isset($entity->annotations)){
+    if (!isset($entity->sources) && !isset($entity->annotations) && ! isset($entity->source)){
         return $annotationsAndSources;
     }
     $sources = cdm_entity_new_sources_sorted($entity);
