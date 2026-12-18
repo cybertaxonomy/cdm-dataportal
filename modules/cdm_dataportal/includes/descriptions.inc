@@ -349,7 +349,7 @@ function _list_IdentificationKeys($type, $taxonUuid = NULL, $pageSize = NULL, $p
   }
   $pager = cdm_ws_get($cdm_ws_base_path, NULL, $queryParameters);
 
-  if (!$pager || $pager->count == 0) {
+  if (!$pager || (isset($pager->status) && $pager->status == 404)) {
     return array();
   }
   return $pager->records;
@@ -2472,7 +2472,7 @@ function compose_description_elements_distribution($description_elements){
       // 1. fetch descriptions_by_featuretree but exclude the distribution feature
       //find all distribution features in feature tree
       $distribution_feature_uuids = array();
-      foreach ($feature_tree->root ->childNodes as $childNode ){
+      foreach ($feature_tree->root->childNodes as $childNode ){
           if ($childNode->term->supportsDistribution){
               $distribution_feature_uuids[]= $childNode->term->uuid;
           }
