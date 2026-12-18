@@ -2767,18 +2767,28 @@ function compose_new_name_relationships($name_relations, $name_rel_type_filter, 
                 }
             }
         }
-        $name_relations = $filtered_name_rels;
+        // group relations of the same type together (stable, keeps the order of first occurrence)
+        // so that the type label needs to be shown only once per group
+        $grouped_name_rels = array();
+        foreach ($filtered_name_rels as $name_rel) {
+            $grouped_name_rels[$name_rel->relType][] = $name_rel;
+        }
+        $name_relations = array();
+        foreach ($grouped_name_rels as $rels_of_type) {
+            $name_relations = array_merge($name_relations, $rels_of_type);
+        }
 
         //usort($name_relations, 'compare_name_relations_by_term_order_index');
 
         // compose
         $show_name_cache_only = FALSE;
         $is_first = TRUE;
+        $previous_rel_type = NULL;
         $count = count($name_relations);
         foreach ($name_relations as $name_rel) {
 
             //$is_inverse_relation = $name_rel->inverse;
-
+            $rel_type_uuid = $name_rel->relTypeUuid;
             $rel_footnote_key_markup = render_footnote_key(handle_name_relationship_as_footnote($name_rel),'');
             if ((($rel_type_uuid === UUID_NAMERELATIONSHIPTYPE_LATER_HOMONYM && !variable_get(CDM_SHOW_COMPLETE_NAME_FOR_HOMONYM, TRUE)) || ($rel_type_uuid === UUID_NAMERELATIONSHIPTYPE_LATER_ISONYM && !variable_get(CDM_SHOW_COMPLETE_NAME_FOR_ISONYM, TRUE)))) {
               $genus_tag= $name_rel->nameLabel[0];
@@ -2791,7 +2801,13 @@ function compose_new_name_relationships($name_relations, $name_rel_type_filter, 
             $label = $name_rel->relType;
 
             $symbol = $name_rel->relType;
-            $symbol_markup = '<span class="symbol" title="' . $label . '">' . $symbol . '</span>' . $rel_footnote_key_markup . ' ';
+            if ($previous_rel_type !== NULL && $previous_rel_type === $name_rel->relType) {
+                // same type as the preceding relation: omit the repeated type label
+                $symbol_markup = $rel_footnote_key_markup ? $rel_footnote_key_markup . ' ' : '';
+            } else {
+                $symbol_markup = '<span class="symbol" title="' . $label . '">' . $symbol . '</span>' . $rel_footnote_key_markup . ' ';
+            }
+            $previous_rel_type = $name_rel->relType;
             $separator = '';
             if (!$is_first){
                 if ($count == 1){
